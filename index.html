@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Wave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <header>
+                <h1><i class="fas fa-wave-square"></i> Sonic Wave</h1>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search track...">
+                    <select id="categoryFilter">
+                        <option value="All">All Genres</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Pop">Pop</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="controls-wrapper">
+                <div class="progress-section">
+                    <div class="time-box">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                    <input type="range" id="progress" value="0" max="100">
+                </div>
+
+                <div class="main-actions">
+                    <button id="prev" class="action-btn"><i class="fas fa-backward-step"></i></button>
+                    <button id="playPause" class="play-btn">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <button id="next" class="action-btn"><i class="fas fa-forward-step"></i></button>
+                </div>
+
+                <div class="volume-section">
+                    <i class="fas fa-volume-low"></i>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+                    <i class="fas fa-volume-high"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="visualizer-area">
+            <div class="album-art" id="albumArtContainer">
+                <i class="fas fa-compact-disc fa-spin-slow" id="staticIcon"></i>
+                <div class="visualizer hidden" id="wavyVisualizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="song-info">
+                <h2 id="title">Select a Song</h2>
+                <p id="artist">Artist</p>
+            </div>
+        </main>
+
+        <section class="playlist-area">
+            <h3><i class="fas fa-bars-staggered"></i> Queue</h3>
+            <div class="playlist" id="playlist"></div>
+        </section>
+    </div>
+
+    <audio id="mainAudio" src=""></audio>
+    <script src="script.js"></script>
+</body>
+</html>
